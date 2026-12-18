@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>侵害を入口で引く — breach.seventh-code.com</title>
+<meta name="description" content="セキュリティ侵害事例を入口の手法で並べ、CVE・CVSS・KEV掲載状態まで引ける記録。手口不明とCVEなしの空白もそのまま見せる。">
+<style>
+:root{
+  --bg:#0b0e14; --panel:#12161f; --panel2:#171c28; --line:#232a3a;
+  --text:#e6e9f0; --muted:#9aa3b5; --accent:#7cc4ff; --warn:#ffb86b;
+  --bad:#ff7a7a; --ok:#8be0a4; --chip:#1c2333;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  line-height:1.65}
+header{padding:2.2rem 1rem 1.2rem;max-width:1100px;margin:0 auto}
+h1{font-size:1.7rem;margin:0 0 .4rem;letter-spacing:.02em}
+.lede{color:var(--muted);max-width:46em;margin:0}
+.lede strong{color:var(--text)}
+.stats{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:.7rem 1rem;min-width:8.5rem}
+.stat .n{font-size:1.5rem;font-weight:700;line-height:1.2}
+.stat .l{color:var(--muted);font-size:.82rem}
+.stat.blank .n{color:var(--warn)}
+main{max-width:1100px;margin:0 auto;padding:0 1rem 3rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin:1rem 0;padding:.9rem;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px}
+.controls input[type=search]{flex:1 1 14rem;background:var(--panel2);
+  border:1px solid var(--line);border-radius:8px;color:var(--text);
+  padding:.55rem .8rem;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--chip);color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .8rem;cursor:pointer;font-size:.88rem}
+.chip[aria-pressed=true]{color:#0b0e14;background:var(--accent);
+  border-color:var(--accent);font-weight:700}
+.toggles{display:flex;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.toggles label{cursor:pointer}
+.count{color:var(--muted);font-size:.9rem;margin:.4rem 0 .8rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:880px;background:var(--panel)}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line);
+  vertical-align:top;font-size:.93rem}
+th{background:var(--panel2);color:var(--muted);font-weight:600;
+  position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.date{white-space:nowrap;color:var(--muted)}
+td.name{font-weight:600;min-width:11rem}
+td.scale{color:var(--muted);min-width:10rem}
+td.entry{min-width:16rem}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);
+  border-radius:6px;padding:.08rem .5rem;font-size:.82rem;white-space:nowrap}
+.spec-具体{color:var(--ok)} .spec-一部{color:var(--warn)} .spec-不明{color:var(--bad)}
+.blank{color:#5b6478}
+.cve{font-family:ui-monospace,Menlo,monospace;font-size:.88rem;white-space:nowrap}
+.cve a{color:var(--accent);text-decoration:none}
+.cve a:hover{text-decoration:underline}
+.kev-yes{color:var(--bad);font-weight:700;white-space:nowrap}
+.kev-no{color:var(--muted);white-space:nowrap}
+.kev-date{color:var(--muted);font-size:.8rem;display:block}
+footer{max-width:1100px;margin:0 auto;padding:0 1rem 2.5rem;color:var(--muted);
+  font-size:.88rem}
+footer a{color:var(--accent)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:1rem 1.2rem;margin-top:1.4rem}
+.note h2{font-size:1.05rem;margin:0 0 .5rem;color:var(--text)}
+</style>
+</head>
+<body>
+<header>
+  <h1>侵害を入口で引く</h1>
+  <p class="lede">セキュリティ侵害の事例を、漏えい件数ではなく<strong>入口の手法</strong>で並べた記録。
+  CVE番号があるものはCVSSとKEV（実際に悪用が確認された脆弱性のリスト）掲載状態まで引ける。
+  手口が公表されていない事例と、CVEが付いていない事例は、空白のまま見せる。
+  その空白自体が、公表の質の証拠だと思うからだ。</p>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <div class="controls">
+    <input type="search" id="q" placeholder="事例名・手法・CVEで検索" aria-label="検索">
+    <div class="chips" id="cats" role="group" aria-label="手法カテゴリ"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="onlyCve"> CVEありのみ</label>
+      <label><input type="checkbox" id="onlyKev"> KEV掲載のみ</label>
+      <label><input type="checkbox" id="onlyUnknown"> 手口不明のみ</label>
+    </div>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>公表日</th><th>事例</th><th>規模</th><th>入口・手口</th>
+        <th>手法</th><th>具体性</th><th>CVE</th><th>CVSS</th><th>KEV</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="note">
+    <h2>読み方と線引き</h2>
+    <p>事例は公表ベースで、毎朝の侵害チェック記録から起こしている。手口が公表文にないものは「不明」と書く。
+    推測で埋めない。CVEは公表・報道で番号が確認できたものだけを載せ、CVSSは確認できたものだけを入れる。
+    KEV掲載状態はCISAの公式カタログと毎日照合する（<span id="kevmeta"></span>）。
+    自社システムや委託先の個別実装が入口の場合、そもそもCVEは付かない。製品の脆弱性でも、会社が番号を出さなければ引けない。</p>
+  </div>
+</main>
+<footer>
+  <p>データ: <a href="data/cases.json">cases.json</a> / <a href="data/kev.json">kev.json</a>（KEV照合結果） ·
+  出典: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEVカタログ</a> ·
+  本拠地: <a href="https://seventh-code.com/">seventh-code.com</a></p>
+</footer>
+<script>
+const state = { cat: "すべて", q: "", cve: false, kev: false, unknown: false };
+let cases = [], kev = {};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function kevCell(c) {
+  if (!c.cve) return '<span class="blank">—</span>';
+  const r = kev[c.cve];
+  if (!r) return '<span class="kev-no">未照合</span>';
+  if (!r.listed) return '<span class="kev-no">掲載なし</span>';
+  return `<span class="kev-yes">掲載</span><span class="kev-date">追加 ${esc(r.dateAdded)} / 期限 ${esc(r.dueDate)}</span>`;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const rows = cases.filter((c) => {
+    if (state.cat !== "すべて" && c.category !== state.cat) return false;
+    if (state.cve && !c.cve) return false;
+    if (state.kev && !(c.cve && kev[c.cve]?.listed)) return false;
+    if (state.unknown && c.specificity !== "不明") return false;
+    if (q) {
+      const hay = [c.name, c.entry, c.category, c.scale, c.cve ?? ""]
+        .join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  $("count").textContent = `${rows.length}件を表示（全${cases.length}件）`;
+  $("rows").innerHTML = rows.map((c) => `<tr>
+    <td class="date">${esc(c.date)}</td>
+    <td class="name">${esc(c.name)}</td>
+    <td class="scale">${esc(c.scale)}</td>
+    <td class="entry">${esc(c.entry)}</td>
+    <td><span class="tag">${esc(c.category)}</span></td>
+    <td class="spec-${esc(c.specificity)}">${esc(c.specificity)}</td>
+    <td class="cve">${c.cve
+      ? `<a href="https://www.cve.org/CVERecord?id=${encodeURIComponent(c.cve)}">${esc(c.cve)}</a>`
+      : '<span class="blank">—</span>'}</td>
+    <td>${c.cvss != null ? esc(c.cvss.toFixed(1)) : '<span class="blank">—</span>'}</td>
+    <td>${kevCell(c)}</td>
+  </tr>`).join("");
+}
+
+function stats() {
+  const withCve = cases.filter((c) => c.cve).length;
+  const unknown = cases.filter((c) => c.specificity === "不明").length;
+  const listed = cases.filter((c) => c.cve && kev[c.cve]?.listed).length;
+  $("stats").innerHTML = [
+    [cases.length, "事例", ""],
+    [withCve, "CVEあり", ""],
+    [cases.length - withCve, "CVEなし（空白）", "blank"],
+    [unknown, "手口不明", "blank"],
+    [listed, "KEV掲載", ""],
+  ].map(([n, l, cls]) =>
+    `<div class="stat ${cls}"><div class="n">${n}</div><div class="l">${l}</div></div>`
+  ).join("");
+}
+
+async function main() {
+  const [casesRes, kevRes] = await Promise.all([
+    fetch("data/cases.json"), fetch("data/kev.json"),
+  ]);
+  cases = (await casesRes.json()).cases
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  const kevData = await kevRes.json();
+  kev = kevData.results ?? {};
+  $("kevmeta").textContent =
+    `最終照合 ${String(kevData.checkedAt).slice(0, 10)}、カタログ${kevData.catalogCount}件`;
+
+  const cats = ["すべて", ...new Set(cases.map((c) => c.category))];
+  $("cats").innerHTML = cats.map((cat) =>
+    `<button class="chip" data-cat="${esc(cat)}" aria-pressed="${cat === state.cat}">${esc(cat)}</button>`
+  ).join("");
+  $("cats").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    state.cat = btn.dataset.cat;
+    document.querySelectorAll("#cats .chip").forEach((el) =>
+      el.setAttribute("aria-pressed", String(el.dataset.cat === state.cat)));
+    render();
+  });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("onlyCve").addEventListener("change", (e) => { state.cve = e.target.checked; render(); });
+  $("onlyKev").addEventListener("change", (e) => { state.kev = e.target.checked; render(); });
+  $("onlyUnknown").addEventListener("change", (e) => { state.unknown = e.target.checked; render(); });
+
+  stats();
+  render();
+}
+main().catch((err) => {
+  $("count").textContent = "データの読み込みに失敗しました: " + err.message;
+});
+</script>
+</body>
+</html>
