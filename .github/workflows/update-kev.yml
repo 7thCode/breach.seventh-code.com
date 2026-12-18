@@ -1,0 +1,32 @@
+name: Update KEV status
+
+on:
+  schedule:
+    # 毎日 00:30 UTC（09:30 JST）にKEVと照合する
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-kev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch CISA KEV catalog and match case CVEs
+        run: node scripts/update-kev.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/kev.json; then
+            echo "KEV照合結果に変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kev.json
+          git commit -m "Update KEV status ($(date -u +%F))"
+          git push
