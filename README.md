@@ -1,4 +1,4 @@
-# 侵害を入口で引く（breach.seventh-code.com）
+# セキュリティ侵害事例チェッカー（breach.seventh-code.com）
 
 セキュリティ侵害の事例を、漏えい件数ではなく入口の手法で並べた記録サイト。
 CVE番号があるものはCVSSとKEV（CISA Known Exploited Vulnerabilities、実際に悪用が
