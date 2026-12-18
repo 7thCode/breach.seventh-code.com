@@ -9,8 +9,6 @@ CVE番号があるものはCVSSとKEV（CISA Known Exploited Vulnerabilities、�
 
 ## 構成
 
-ビルド不要の静的サイト。GitHub Pagesにそのまま置ける。
-
 - `index.html` — 画面（手法カテゴリ・CVE有無・KEV掲載・手口不明での絞り込みと検索）
 - `data/cases.json` — 事例データ
 - `data/kev.json` — KEV照合結果（スクリプトが生成）
