@@ -74,7 +74,7 @@ footer a{color:var(--accent)}
 .note pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
   padding:.8rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.55}
 .note pre code{background:none;border:none;padding:0}
-.note ul{margin:.5rem 0;padding-left:1.3rem}
+.note ul,.note ol{margin:.5rem 0;padding-left:1.3rem}
 .note a{color:var(--accent)}
 </style>
 </head>
@@ -144,6 +144,28 @@ footer a{color:var(--accent)}
       <li><strong><a href="https://jvndb.jvn.jp/">JVN iPedia</a></strong> — 日本向けの脆弱性対策情報。日本語の説明や対策を辿るための入口だが、現在はAPIで詳細を取得できないため、MCPでは検索リンクだけを返す。</li>
     </ul>
     <p>同じCVEでも、ソースごとに対象範囲と持っている情報が違う。NVDにあってもRed HatやUbuntuの対象とは限らず、KEVに載っていなくても安全とは限らない。だから結果は一つの判定に潰さず、ソースごとに分けて返す。</p>
+  </div>
+  <div class="note">
+    <h2>報告の型</h2>
+    <p>侵害を公表するとき、件数と謝罪の前に、これを書いてください。型があれば、同じ製品・同じ委託先を使っている他の組織が、自分のところを点検できます。</p>
+    <p><strong>順序</strong></p>
+    <ol>
+      <li>対応が最優先。止める、塞ぐ、鍵を替える</li>
+      <li>次にCVEを検索して発表する。既知の脆弱性なら番号があり、なければ採番する</li>
+      <li>メディアへの発表は、そのあと早急に</li>
+    </ol>
+    <p><strong>書く項目</strong></p>
+    <ul>
+      <li><strong>入口の手法</strong> — 認証の迂回か、脆弱性の悪用か、委託先経由か、鍵・トークンの漏えいか。どこから入られたか</li>
+      <li><strong>CVE / CVSS / KEV</strong> — CVE番号、CVSSスコア、CISA KEV（実際に悪用が確認された脆弱性のカタログ）に載っているか</li>
+      <li><strong>影響範囲</strong> — 何が、どこまで、誰のものか。件数はここに置く</li>
+      <li><strong>対応状況</strong> — 止めたか、塞いだか、鍵を替えたか。対策版があるか</li>
+      <li><strong>時系列</strong> — いつ入られ、いつ気づき、いつ公表したか</li>
+      <li><strong>分からないこと</strong> — 分からないものは、分からないと書く。調べていないのか、調べて分からなかったのかが分かるように</li>
+    </ul>
+    <p>「同じ手口を使われるから書けない」は理由になりません。犯人は手口を知っています。守る側だけが知らされていない状態が、一番危ない。</p>
+    <p>このチェッカーの事例は、この型で引けるようにしています。手口不明は不明のまま、CVE・CVSSは確認できたものだけを載せています。</p>
+    <p>随想「<a href="https://www.tumblr.com/7thcode/836581023795052544">侵害の報告に、型が要る</a>」もあわせてどうぞ。</p>
   </div>
 </main>
 <footer>
