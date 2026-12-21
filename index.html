@@ -120,7 +120,7 @@ footer a{color:var(--accent)}
     「認証制御の不備の事例は最近何件？」「このCVEはKEVに載っているか？」と聞くための入口だ。
     データの正本はこのサイトの <code>cases.json</code> / <code>kev.json</code> で、サーバーはそれを読むだけ。二重管理はしない。</p>
     <p>接続URL: <code>https://breach-cases-mcp.seventh-code.workers.dev/mcp</code></p>
-    <p>ツールは6つ。</p>
+    <p>ツールは7つ。</p>
     <ul>
       <li><code>search_cases</code> — キーワード／手法カテゴリ／具体性／日付範囲／CVE有無／KEV掲載のみで検索</li>
       <li><code>recent_cases</code> — 最近の事例（新しい順）</li>
@@ -128,6 +128,7 @@ footer a{color:var(--accent)}
       <li><code>lookup_cve</code> — CVE番号から事例・KEV状態と、外部ソースのCVE詳細</li>
       <li><code>list_categories</code> — 手法カテゴリと件数</li>
       <li><code>stats</code> — 総数・カテゴリ別・手口不明件数・CVEあり／KEV掲載件数</li>
+      <li><code>report_format</code> — 侵害公表の報告の型（順序3つ・書く項目6つ・雛形）</li>
     </ul>
     <p>MCPクライアント設定例:</p>
     <pre><code>{ "mcpServers": { "breach-cases": { "url": "https://breach-cases-mcp.seventh-code.workers.dev/mcp" } } }</code></pre>
