@@ -120,8 +120,10 @@ footer a{color:var(--accent)}
     「認証制御の不備の事例は最近何件？」「このCVEはKEVに載っているか？」と聞くための入口だ。
     データの正本はこのサイトの <code>cases.json</code> / <code>kev.json</code> で、サーバーはそれを読むだけ。二重管理はしない。</p>
     <p>接続URL: <code>https://breach-cases-mcp.seventh-code.workers.dev/mcp</code></p>
-    <p>ツールは7つ。</p>
+    <p>ツールは9つ。依存を入れる前にエージェントが聞くための <code>check_dependency</code> もある。判定は avoid / caution / no_known_issue の3値で、ユーザーへ伝えられる理由文つき。バージョン照合をするので、影響範囲外の版では判定が下がる。</p>
     <ul>
+      <li><code>check_dependency</code> — 依存を追加・更新する前に、パッケージ名・エコシステム・バージョンで侵害事例とOSV既知脆弱性を照合し、判定と理由文を返す</li>
+      <li><code>check_dependencies</code> — 依存リストをまとめて照合（完成プロジェクトの棚卸し用）</li>
       <li><code>search_cases</code> — キーワード／手法カテゴリ／具体性／日付範囲／CVE有無／KEV掲載のみで検索</li>
       <li><code>recent_cases</code> — 最近の事例（新しい順）</li>
       <li><code>get_case</code> — IDで1件</li>
@@ -135,13 +137,14 @@ footer a{color:var(--accent)}
   </div>
   <div class="note">
     <h2>ソースの種類と解説</h2>
-    <p>MCPとこのページが使う情報源は、次の6種類だ。正本は事例データ一つで、外部ソースはCVE詳細を補うために読むだけ。分からないものは推測で埋めず、外部ソースが応答しないときは事例とKEV状態だけを返す。</p>
+    <p>MCPとこのページが使う情報源は、次の7種類だ。正本は事例データ一つで、外部ソースはCVE詳細を補うために読むだけ。分からないものは推測で埋めず、外部ソースが応答しないときは事例とKEV状態だけを返す。</p>
     <ul>
       <li><strong>事例データ（<code>cases.json</code>）</strong> — 毎朝の侵害チェックで報告した事例を追加する正本。入口の手法、規模、具体性（具体／一部／不明）、確認できたCVE・CVSSを記録する。手口が公表されていない事例は「不明」のまま残す。</li>
       <li><strong><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></strong> — 米CISAが、実際に悪用が確認された脆弱性を集めたカタログ。GitHub Actionsで毎日照合し、掲載の有無、追加日、対応期限を <code>kev.json</code> に記録する。「脆弱性がある」ではなく「悪用されている」ことを示す材料だ。</li>
       <li><strong><a href="https://nvd.nist.gov/developers/vulnerabilities">NVD CVE API 2.0</a></strong> — 米NISTの脆弱性データベース。CVE詳細の主ソースで、CVSS、説明、公開・更新日、CWE（弱点の分類）、参照リンクを返す。APIキーなしでも使える。</li>
       <li><strong><a href="https://access.redhat.com/documentation/en-us/red_hat_security_data_api/1.0/html/red_hat_security_data_api/overview">Red Hat Security Data API</a></strong> — Red Hat製品に関係するCVEだけが対象。深刻度、CVSS、修正状態などを補う。対象外のCVEでは「見つからない」と返す。</li>
       <li><strong><a href="https://ubuntu.com/security/api/docs">Ubuntu Security API</a></strong> — Ubuntuに関係するCVEだけが対象。対応状態や優先度などを補う。応答しない場合は、そのソースだけ失敗として扱い、他の結果は返す。</li>
+      <li><strong><a href="https://osv.dev/">OSV（Open Source Vulnerabilities）</a></strong> — オープンソースの既知脆弱性をパッケージ名とバージョンで引けるデータベース。依存チェックで、事例DBに無い既知脆弱性を補う。APIキー不要。</li>
       <li><strong><a href="https://jvndb.jvn.jp/">JVN iPedia</a></strong> — 日本向けの脆弱性対策情報。日本語の説明や対策を辿るための入口だが、現在はAPIで詳細を取得できないため、MCPでは検索リンクだけを返す。</li>
     </ul>
     <p>同じCVEでも、ソースごとに対象範囲と持っている情報が違う。NVDにあってもRed HatやUbuntuの対象とは限らず、KEVに載っていなくても安全とは限らない。だから結果は一つの判定に潰さず、ソースごとに分けて返す。</p>
