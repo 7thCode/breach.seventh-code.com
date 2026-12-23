@@ -220,7 +220,16 @@
       "category": "供給網",
       "specificity": "具体",
       "cve": null,
-      "cvss": null
+      "cvss": null,
+      "packages": [
+        {
+          "name": "kubio",
+          "ecosystem": "WordPress",
+          "affected_versions": [],
+          "fixed_version": null,
+          "note": "影響バージョン範囲は公表情報から未確定"
+        }
+      ]
     },
     {
       "id": 21,
@@ -1199,7 +1208,18 @@
       "category": "供給網",
       "specificity": "具体",
       "cve": null,
-      "cvss": null
+      "cvss": null,
+      "packages": [
+        {
+          "name": "pymilvus",
+          "ecosystem": "PyPI",
+          "affected_versions": [
+            "3.0.6"
+          ],
+          "fixed_version": null,
+          "note": "悪性版は約30分で公開停止。3.0.6以外は本事例の影響範囲外"
+        }
+      ]
     }
   ]
 }
