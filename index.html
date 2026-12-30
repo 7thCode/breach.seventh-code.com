@@ -61,6 +61,11 @@ td.entry{min-width:16rem}
 .kev-yes{color:var(--bad);font-weight:700;white-space:nowrap}
 .kev-no{color:var(--muted);white-space:nowrap}
 .kev-date{color:var(--muted);font-size:.8rem;display:block}
+.morewrap{text-align:center;margin:1rem 0 0}
+.more{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:.6rem 1.6rem;cursor:pointer;font-size:.95rem}
+.more:hover{border-color:var(--accent);color:var(--accent)}
+.more[hidden]{display:none}
 footer{max-width:1100px;margin:0 auto;padding:0 1rem 2.5rem;color:var(--muted);
   font-size:.88rem}
 footer a{color:var(--accent)}
@@ -107,6 +112,7 @@ footer a{color:var(--accent)}
       <tbody id="rows"></tbody>
     </table>
   </div>
+  <div class="morewrap"><button class="more" id="more" hidden>もっと見る</button></div>
   <div class="note">
     <h2>読み方と線引き</h2>
     <p>事例は公表ベースで、毎朝の侵害チェック記録から起こしている。手口が公表文にないものは「不明」と書く。
@@ -178,7 +184,8 @@ footer a{color:var(--accent)}
   本拠地: <a href="https://seventh-code.com/">seventh-code.com</a></p>
 </footer>
 <script>
-const state = { cat: "すべて", q: "", cve: false, kev: false, unknown: false };
+const PAGE = 50;
+const state = { cat: "すべて", q: "", cve: false, kev: false, unknown: false, shown: PAGE };
 let cases = [], kev = {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -206,8 +213,14 @@ function render() {
     }
     return true;
   });
-  $("count").textContent = `${rows.length}件を表示（全${cases.length}件）`;
-  $("rows").innerHTML = rows.map((c) => `<tr>
+  const visible = rows.slice(0, state.shown);
+  $("count").textContent =
+    `${visible.length}件を表示（該当${rows.length}件／全${cases.length}件）`;
+  const rest = rows.length - visible.length;
+  const moreBtn = $("more");
+  moreBtn.hidden = rest <= 0;
+  if (rest > 0) moreBtn.textContent = `もっと見る（残り${rest}件）`;
+  $("rows").innerHTML = visible.map((c) => `<tr>
     <td class="date">${esc(c.date)}</td>
     <td class="name">${esc(c.name)}</td>
     <td class="scale">${esc(c.scale)}</td>
@@ -258,12 +271,14 @@ async function main() {
     state.cat = btn.dataset.cat;
     document.querySelectorAll("#cats .chip").forEach((el) =>
       el.setAttribute("aria-pressed", String(el.dataset.cat === state.cat)));
+    state.shown = PAGE;
     render();
   });
-  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
-  $("onlyCve").addEventListener("change", (e) => { state.cve = e.target.checked; render(); });
-  $("onlyKev").addEventListener("change", (e) => { state.kev = e.target.checked; render(); });
-  $("onlyUnknown").addEventListener("change", (e) => { state.unknown = e.target.checked; render(); });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; state.shown = PAGE; render(); });
+  $("onlyCve").addEventListener("change", (e) => { state.cve = e.target.checked; state.shown = PAGE; render(); });
+  $("onlyKev").addEventListener("change", (e) => { state.kev = e.target.checked; state.shown = PAGE; render(); });
+  $("onlyUnknown").addEventListener("change", (e) => { state.unknown = e.target.checked; state.shown = PAGE; render(); });
+  $("more").addEventListener("click", () => { state.shown += PAGE; render(); });
 
   stats();
   render();
