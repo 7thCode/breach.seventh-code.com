@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>セキュリティ侵害事例チェッカー 新着事例</title>
+    <link>https://breach.seventh-code.com/</link>
+    <atom:link href="https://breach.seventh-code.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>影響の大きいセキュリティ侵害事例を、入口の手法・CVE・CVSS・KEV掲載状態とともに記録するチェッカーの新着フィード。手口が公表されていないものは不明のまま書く。</description>
+    <language>ja</language>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>マツダ 社内認証システム</title>
+      <link>https://breach.seventh-code.com/#case-161</link>
+      <guid isPermaLink="false">breach-case-161</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: 最大10,831件（重複含む。従業員・販売会社・取引先等の氏名・メール・ユーザーID・パスワード。顧客情報・カード情報含まず）
+入口・手口: 12/24〜25にシステムの脆弱性を悪用し社内認証システムのサーバーへ不正アクセス、アカウント情報取得を試みた痕跡。12/27にも不審通信、製品名・CVE未公表
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>バリューブックス 販売管理システム</title>
+      <link>https://breach.seventh-code.com/#case-160</link>
+      <guid isPermaLink="false">breach-case-160</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: 会員66,587人・注文134,877件（氏名・住所・電話・メール・注文内容。カード情報・パスワード含まず）
+入口・手口: 12/12に販売管理の業務システムへ不正アクセスし顧客情報を取得、12/29のセキュリティ調査で判明。ソフトウェアの脆弱性悪用の可能性、製品名・CVE未公表
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>ベル少額短期保険（鎌倉新書子会社）</title>
+      <link>https://breach.seventh-code.com/#case-159</link>
+      <guid isPermaLink="false">breach-case-159</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: 延べ約9万6千人分（重複含む。氏名・住所・電話・生年月日・契約内容、支部サイトのID・パスワード。健康告知・口座情報の流出は未確認）
+入口・手口: Web申込サイト等のプログラムの脆弱性を悪用し10/20にDBへ不正アクセス、11/29にも約10件。12/28検知、4サイト停止
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>TOKIUM インボイス／電子帳簿保存 アップロードサイト</title>
+      <link>https://breach.seventh-code.com/#case-158</link>
+      <guid isPermaLink="false">breach-case-158</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証制御の不備</category>
+      <description>規模: 請求書送付企業の登録情報約47万件（推計、うち約31万件は名称なし）と受領企業5,311件等。請求書本体・ログイン情報含まず
+入口・手口: 9/16と12/20に、不正に作成したアカウントでログインし本来閲覧できない企業一覧を取得。アクセス制御の不備が原因、12/20修正
+カテゴリ: 認証制御の不備（具体性: 具体）</description>
+    </item>
+    <item>
+      <title>ソニーグループ（TalentX MyTalent CRM経由）</title>
+      <link>https://breach.seventh-code.com/#case-157</link>
+      <guid isPermaLink="false">breach-case-157</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 最大88,202人（応募者。うち61,180人は削除依頼済み。氏名・メール、登録内容により職歴・年収等）
+入口・手口: 委託先TalentXの採用管理システム「MyTalent CRM」へ12/20に不正アクセスし外部流出。入口未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>Phoenix Contact（ドイツ）</title>
+      <link>https://breach.seventh-code.com/#case-156</link>
+      <guid isPermaLink="false">breach-case-156</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>ランサムウェア</category>
+      <description>規模: データ窃取を確認（種類・件数調査中、重要事業データ取得の兆候なしと公表）。ITシステム一部停止で週内業務影響、製品侵害は未確認
+入口・手口: 12/26の攻撃を12/28公表。攻撃パターンはランサムウェア準備を示すと説明、暗号化・要求・入口は未公表
+カテゴリ: ランサムウェア（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>トレジャー・ファクトリー EC決済画面</title>
+      <link>https://breach.seventh-code.com/#case-155</link>
+      <guid isPermaLink="false">breach-case-155</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: カード決済1,261件（名義・番号・有効期限・セキュリティコード等）と非カード690件に漏えいのおそれ、DBから顧客1人の読取確認。外部送信有無は判別できず
+入口・手口: Webサーバーの脆弱性を悪用し12/7〜16に注文・決済画面プログラムを3回改ざん。製品名・CVE未公表、12/28からカード決済停止
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>MS&amp;AD（三井住友海上・あいおいニッセイ同和）採用候補者</title>
+      <link>https://breach.seventh-code.com/#case-154</link>
+      <guid isPermaLink="false">breach-case-154</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 最大22,888件（キャリア採用辞退者・イベント参加者・過去応募者。氏名・メール・電話・生年月日・職歴・年収等、うち削除済み8,831件。口座・カード含まず）
+入口・手口: 委託先TalentXの採用管理システム「MyTalent CRM」へ12/20に不正アクセス、12/22に外部流出確認。入口未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>天地人 宇宙水道局（自治体委託データ）</title>
+      <link>https://breach.seventh-code.com/#case-153</link>
+      <guid isPermaLink="false">breach-case-153</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 福島市で最大延べ129,055件（水道使用者氏名・住所128,758件等。口座振替情報含まず）。他自治体分もあり、取得事実は未確認だがログ不足で否定できず
+入口・手口: 外部委託先サーバー→天地人サーバーを経てクラウドストレージ認証情報を取得、12/9〜11に一部データ閲覧可能な状態。12/11に認証情報無効化
+カテゴリ: 委託先経由（具体性: 具体）</description>
+    </item>
+    <item>
+      <title>ソフマップ PKSHA FAQ</title>
+      <link>https://breach.seventh-code.com/#case-152</link>
+      <guid isPermaLink="false">breach-case-152</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 110,798件漏えい（メール・氏名・ポイントカード番号欄。カード番号とみられる情報14件。電話・住所・ECパスワード・セキュリティコードは保有なし）
+入口・手口: 委託先PKSHA Technologyの問い合わせシステム管理画面へ11/6〜7に不正ログインしデータ取得、12/3・9にもフォーム機能悪用の別アクセス。ログイン突破経路は未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>シャープ COCORO STORE</title>
+      <link>https://breach.seventh-code.com/#case-151</link>
+      <guid isPermaLink="false">breach-case-151</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 198,466人の流出を確認（会員197,279人・非会員1,187人。氏名・住所・電話・メール・生年月日・注文金額・アンケート回答/添付等。カード・パスワード含まず）
+入口・手口: 12/27確認、ECシステム内の応募・アンケートフォームへ不正アクセスし同日5:30にストア停止。入口未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>JA全農長野 燃料事業システム</title>
+      <link>https://breach.seventh-code.com/#case-150</link>
+      <guid isPermaLink="false">breach-case-150</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 最大約30.5万件の保存データが読み取られた可能性（重複含む人数ではない。氏名・住所・電話・生年月日・家族情報・組合員コード・売上等。カード情報は保存なし、外部流出痕跡は未確認）
+入口・手口: 12/17に不正アクセスの可能性が判明しシステム停止、不正操作の可能性が高いと公表。入口未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>Singapore Pools（シンガポール）</title>
+      <link>https://breach.seventh-code.com/#case-149</link>
+      <guid isPermaLink="false">breach-case-149</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 約49万4千人（氏名・識別番号・住所・生年月日・国籍、本人確認書類約500件。口座・パスワード・残高への影響証拠なし）
+入口・手口: 12/26検知、口座開設/再開時の本人確認システム（Customer Onboarding Module）へ不正アクセスし同日夜に封じ込め・停止。入口未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>Google Geminiテスト環境</title>
+      <link>https://breach.seventh-code.com/#case-148</link>
+      <guid isPermaLink="false">breach-case-148</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証情報の窃取・流用</category>
+      <description>規模: Gemini 4 Hydrogen・Carbonのコード複製を窃取（顧客・ユーザー・学習データへのアクセス兆候なし、未公開モデルへの到達兆候なし）
+入口・手口: 12/24〜25に独立したクラウドテスト環境へ侵入。従業員認証情報に関わる脆弱性を悪用と公表、詳細・CVE未公表
+カテゴリ: 認証情報の窃取・流用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>小学館ID・関連サービス</title>
+      <link>https://breach.seventh-code.com/#case-147</link>
+      <guid isPermaLink="false">breach-case-147</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証情報の窃取・流用</category>
+      <description>規模: 推計約228万人に漏えいのおそれ（概算で実漏えい人数ではない。メール・氏名・購入/配送情報等。カード情報なし、外部流出有無は調査中）
+入口・手口: 12/25に不審アクセス確認。不正取得した管理者認証情報でサーバーへ侵入し複数関連システムへ拡大。認証情報の窃取経路は未公表
+カテゴリ: 認証情報の窃取・流用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>大林組（システム開発委託先マルティスープ経由）</title>
+      <link>https://breach.seventh-code.com/#case-146</link>
+      <guid isPermaLink="false">breach-case-146</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 件数・人数未公表（発注者氏名・施工場所住所、職員・退職者氏名等。2013年頃・2021年頃に開発用として提供した情報）
+入口・手口: 委託先が管理する開発サーバーへ不正アクセスし保存情報が漏えい、12/21に委託先から連絡。入口未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>海洋研究開発機構（JAMSTEC）研究船・横浜研究所</title>
+      <link>https://breach.seventh-code.com/#case-145</link>
+      <guid isPermaLink="false">breach-case-145</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 研究者ら267人分の氏名・所属・連絡先と未公開含む観測データ118ファイル。横浜研究所は公開済み論文情報1,040人分。安全保障情報の流出なしと公表
+入口・手口: 12/21に研究船3隻の乗船者向けサーバー、12/24に横浜研究所公開サーバーへ不正アクセス（攻撃者は別とみられる）。入口未公表
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>Samsung Electronics DS部門（委託先証明書窃取）</title>
+      <link>https://breach.seventh-code.com/#case-144</link>
+      <guid isPermaLink="false">breach-case-144</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 個人情報1,625件（氏名と携帯番号145件、携帯番号830件、会社電話642件等。半導体技術情報は含まれずと公表）
+入口・手口: 外部パートナーのソースコードリポジトリを侵害し認証証明書を窃取、12/6〜8に業務クラウドへアクセスしファイル取得。12/9検知、証明書を交換・削除
+カテゴリ: 委託先経由（具体性: 具体）</description>
+    </item>
+    <item>
+      <title>LINE MUSIC</title>
+      <link>https://breach.seventh-code.com/#case-143</link>
+      <guid isPermaLink="false">breach-case-143</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証情報の窃取・流用</category>
+      <description>規模: 約1万5,200人（国内約1,200人・国外約1万4千人。表示名・登録メール・有料プラン購入状況等が閲覧された可能性。電話・住所・決済情報は対象外）
+入口・手口: 12/13〜14に外部で入手したとみられるメールアドレスとパスワードの組み合わせでウェブ版へ不正ログイン（リスト型とみられる）、未利用者のアカウント不正作成も。12/14に全ユーザーへ2段階認証適用
+カテゴリ: 認証情報の窃取・流用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>イオンネットスーパー（イオンリテール）</title>
+      <link>https://breach.seventh-code.com/#case-142</link>
+      <guid isPermaLink="false">breach-case-142</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 約270店拠点の関東・中部・近畿・中国四国で新規注文停止、復旧未定。会員情報流出の有無は調査中、カード情報は保持せず
+入口・手口: 12/26にシステム障害、受注停止して調べたところ不正アクセスを確認。入口未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>グロービス経営大学院 出願システム</title>
+      <link>https://breach.seventh-code.com/#case-141</link>
+      <guid isPermaLink="false">breach-case-141</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: 件数精査中（メールアドレス、ハッシュ化パスワード、一部は事務局設定の初期パスワード平文）
+入口・手口: 12/24に不正アクセスを判断し一部システム停止。出願システムで使用するソフトウェアの脆弱性悪用と公表、製品名・CVE未公表
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>デジタル庁 GSSファイル共有サービス</title>
+      <link>https://breach.seventh-code.com/#case-140</link>
+      <guid isPermaLink="false">breach-case-140</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 延べ約6万1千件（氏名約4万1千件、電話番号・住所各約1万5千件、メール約5千件、重複含む。行政文書も漏えいの恐れ、内容・件数未公表。マイナポータル件とは別件）
+入口・手口: 7/30〜11/12に正規の共有相手以外から複数回アクセス、11/12検知し同日停止、11/20公表後に12/28規模判明。入口未公表
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>韓国 延世大学（Yonsei University）</title>
+      <link>https://breach.seventh-code.com/#case-139</link>
+      <guid isPermaLink="false">breach-case-139</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 人数未公表（住民登録番号・銀行口座番号・学籍/職員番号・氏名・生年月日・住所・連絡先・学籍/勤務/兵役情報等、項目は個人により異なる）
+入口・手口: 12/24 10:51〜13:06に公式サイトとYonsei Portalへ異常な方法でアクセス、入口未公表。金銭要求メールとランサムウェア疑いの報道、窃取主張は未確認
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>Vodafone UK</title>
+      <link>https://breach.seventh-code.com/#case-138</link>
+      <guid isPermaLink="false">breach-case-138</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 英国顧客2万5千人未満（連絡先・銀行口座番号とソートコード・カード情報の一部等。PIN・オンラインバンキング認証・パスワード含まず）
+入口・手口: 12/22にデジタル環境の一部への不正アクセスを検知し対象システムを停止、入口未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>Springer Nature</title>
+      <link>https://breach.seventh-code.com/#case-137</link>
+      <guid isPermaLink="false">breach-case-137</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: Nature・SpringerLink・BMC・Palgrave・投稿システムSNAPP等を停止、顧客データ影響の証拠なしと公表
+入口・手口: 12/24にサイバーセキュリティ事案の証拠を発見し複数システムを予防的に停止、入口・攻撃者・ランサムウェア有無は未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>Blackboard LMS</title>
+      <link>https://breach.seventh-code.com/#case-136</link>
+      <guid isPermaLink="false">breach-case-136</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 世界各地の大学等のLMSを予防的に全面停止、直接影響は一部顧客と説明、データ影響は未公表
+入口・手口: 12/26にセキュリティ事案でLMSを停止、12/27に不正アクセスと脆弱性修正に言及、入口・CVE未公表
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>クレディセゾン 監視システム</title>
+      <link>https://breach.seventh-code.com/#case-135</link>
+      <guid isPermaLink="false">breach-case-135</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>運用・設定不備</category>
+      <description>規模: トークン等5,919件・顧客識別番号1,562名ほか（重複含む。カード番号・有効期限・暗証番号・セキュリティコードの漏えいは未確認）
+入口・手口: 無効化が不完全だった組み込みIDで11/28に内部監視システムへ初期アクセス→12/1にプラグイン追加しクラウド認証情報取得を試行（失敗）→12/17〜21にログデータ等を取得
+カテゴリ: 運用・設定不備（具体性: 具体）</description>
+    </item>
+    <item>
+      <title>浜学園 マイページ</title>
+      <link>https://breach.seventh-code.com/#case-134</link>
+      <guid isPermaLink="false">breach-case-134</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 最大約27万人（電話番号・続柄、うち約6万6千人は氏名・ログインID含む。パスワード・カード・口座情報の漏えいは未確認）
+入口・手口: 12/24に会員サイトへ不正アクセスし情報取得、12/25に不審通信から検知し使われた箇所をプログラム修正、入口の具体名未公表
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>Rogers Communications（カナダ）</title>
+      <link>https://breach.seventh-code.com/#case-133</link>
+      <guid isPermaLink="false">breach-case-133</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: オンタリオ等3州のインターネット・TV顧客の一部（人数未公表。氏名・住所・メール・電話・口座番号。カード情報・生年月日・パスワード含まず）
+入口・手口: 従業員向け内部システムへ第三者が不正アクセス（12/20検知、12/26公表）。入口・滞在期間未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>ゆうちょ銀行 ゆうちょの国際送金</title>
+      <link>https://breach.seventh-code.com/#case-132</link>
+      <guid isPermaLink="false">breach-case-132</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 登録者約4万5千人分が漏えい可能性（確認済みは送金側379人・受取側360人。英字氏名・住所・口座番号・電話等。残高・暗証番号・パスワード漏えいは未確認、不正送金なし）
+入口・手口: 国際送金申込サイトへ12/20〜21に不正アクセス、12/24判明しサービス停止。入口・原因調査中
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>ベネッセコーポレーション</title>
+      <link>https://breach.seventh-code.com/#case-131</link>
+      <guid isPermaLink="false">breach-case-131</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 個人向け・学校向け全デジタルサービス停止（進研ゼミ・Classi・マナビジョン・GTEC等、学校向け一部は2027-01-05頃まで。漏えいの有無・件数は未公表）
+入口・手口: 一部会員サイトで不正アクセス検知（12/24）→安全確認のため全デジタルサービス停止。対象サイト・手口・情報流出の有無は調査中
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>東京ガスファシリティサービス（MITシステム研究所経由）</title>
+      <link>https://breach.seventh-code.com/#case-130</link>
+      <guid isPermaLink="false">breach-case-130</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>ランサムウェア</category>
+      <description>規模: 約65万5千件（委託元顧客約65万件：氏名・住所・電話・顧客番号＋従業員約5千件。メール送受信履歴は調査中で件数外。口座・カード・家庭用ガス/電気契約情報含まず）
+入口・手口: 電話受付代行に使うMITシステム研究所クラウドの一部サーバーへランサムウェア攻撃（12/12 23時頃障害、12/13報告）。最初の入口・攻撃グループ未公表
+カテゴリ: ランサムウェア（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>イケア・ジャパン（Yotpo経由）</title>
+      <link>https://breach.seventh-code.com/#case-129</link>
+      <guid isPermaLink="false">breach-case-129</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 約288万人（IKEA Family会員で2024-08-31以前にレビュー依頼メール送付対象。氏名/ニックネーム・メール・注文情報。住所・電話・生年月日・パスワード・カード情報含まず）
+入口・手口: 商品レビュー管理委託先Yotpo社内システムへの不正アクセス経由（日本向け公表では委託先名非公表、Ingka Group公表でYotpoと判明）。入口未公表、イケア自社システム侵害なしと説明
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>高齢者住宅協会 サービス付き高齢者向け住宅情報提供システム</title>
+      <link>https://breach.seventh-code.com/#case-128</link>
+      <guid isPermaLink="false">breach-case-128</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 事業者等62,202名＋自治体等276名（速報値、メール・氏名・所属・電話等。入居者情報は対象外）
+入口・手口: 国交省採択の運営事業者の登録・審査システムへ外部から不正アクセス、原因・入口調査中、全機能停止
+カテゴリ: 委託先経由（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>太陽有限責任監査法人</title>
+      <link>https://breach.seventh-code.com/#case-127</link>
+      <guid isPermaLink="false">breach-case-127</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証情報の窃取・流用</category>
+      <description>規模: 被監査会社6社分、個人情報約7万件（氏名・住所・給与情報等、財務・会計情報も含む可能性）
+入口・手口: 外部組織が運用するID連携基盤が侵害され認証情報を不正取得→外部クラウドサービスへ12/12〜13にログインしファイルを持ち出し。ID基盤・クラウド名未公表
+カテゴリ: 認証情報の窃取・流用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>セカンドストリート公式通販（第2報）</title>
+      <link>https://breach.seventh-code.com/#case-126</link>
+      <guid isPermaLink="false">breach-case-126</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 54,059件（カード番号全桁・名義・有効期限・セキュリティコード、メール、配送先氏名・住所・電話。2026/6/22〜12/21注文分）
+入口・手口: 公式サイトへ12/21不正アクセスし第三者がデータを抽出・外部送信、侵入経路調査中。注文時入力がシステムログに6か月記録される仕組みで、非保持化方針と矛盾していた
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>スノーピーク（Yotpo経由）</title>
+      <link>https://breach.seventh-code.com/#case-125</link>
+      <guid isPermaLink="false">breach-case-125</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 189,457人分のメールアドレス（氏名・住所・電話・パスワード・カード情報含まず）
+入口・手口: 公式オンラインストアのレビュー機能提供元Yotpo社内システムへの不正アクセス経由、入口未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>デジタル庁 マイナポータル電子申請・法人設立ワンストップ</title>
+      <link>https://breach.seventh-code.com/#case-124</link>
+      <guid isPermaLink="false">breach-case-124</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 約30万人（氏名・住所等、マイナンバー約9,000人、申請書記載の口座番号約11,000人。メール・電話は集計中）
+入口・手口: 電子申請システム（ぴったりサービス）と法人設立等ワンストップサービスへ不正アクセス（12/19エラー検知・同日停止）、入口・原因調査中。主に申請中断データが対象、マイナポータル本体・カード・公的個人認証は侵害なしと公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>チューリッヒ生命</title>
+      <link>https://breach.seventh-code.com/#case-123</link>
+      <guid isPermaLink="false">breach-case-123</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 最大150万件（データ件数・人数ではない。証券番号・氏名・生年月日・住所・電話・メール・募集人コード等。口座・カード・マイナンバー・健康情報含まず）
+入口・手口: 顧客向け「マイページ/Z-Life」と代理店向け「Z-Navi」へ12/21 19時〜22日15時に不正アクセス、原因調査中
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>USAEL TRIPHOO</title>
+      <link>https://breach.seventh-code.com/#case-122</link>
+      <guid isPermaLink="false">breach-case-122</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: 予約情報約170万件＋顧客登録情報約65万件（旅券番号含む可能性）＋旅行会社担当者780名、実流出・悪用は未確認
+入口・手口: 旅行会社向け予約システムTRIPHOOのプログラム脆弱性を悪用（不審操作12/2〜、12/6検知、修正済み。脆弱性の具体名・CVE未公表）。マスキング済み旅券番号も復元可能な状態だった
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>フジッコ通信販売サイト</title>
+      <link>https://breach.seventh-code.com/#case-121</link>
+      <guid isPermaLink="false">breach-case-121</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 2,434,597件（データ件数・人数未確定、氏名・住所・生年月日・電話・メール等。カード情報の参照確認150件、ログインID・パスワード参照記録あり）
+入口・手口: 通販サーバーに置かれた不正ファイルを経由して12/20に顧客DBを操作（電話注文・贈答先含む）。ファイル設置日時・経路は調査中
+カテゴリ: 不明（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>Ivanti ITSM Cloud</title>
+      <link>https://breach.seventh-code.com/#case-120</link>
+      <guid isPermaLink="false">breach-case-120</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証情報の窃取・流用</category>
+      <description>規模: 全商用ITSMクラウド顧客が対象（共有した統合認証情報を侵害済みとみなし全ローテーション要請。チケットデータ侵害は1顧客を除き未確認）
+入口・手口: クラウドITSM内の共有認証情報DBへ到達（最初の入口未公表、ゼロデイ証拠なしと説明）→Entra IDアプリ認証情報でGraph探索・メール検索・永続化。AI自動化ツールARTEX使用と評価
+カテゴリ: 認証情報の窃取・流用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>シンガポール NHG Health</title>
+      <link>https://breach.seventh-code.com/#case-119</link>
+      <guid isPermaLink="false">breach-case-119</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>認証制御の不備</category>
+      <description>規模: 約110万人（氏名・連絡先・NRIC番号・年齢・慢性疾患管理コード。診療記録・カード・銀行情報は別システムで対象外、持ち出し証拠は未確認）
+入口・手口: インターネット公開の顧客フィードバック調査アプリの弱点＋セッションキー悪用でCRMへ（8〜9月に3回、12/22検知、具体的原因調査中）
+カテゴリ: 認証制御の不備（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>FIXER cloud.config／GaiXer</title>
+      <link>https://breach.seventh-code.com/#case-118</link>
+      <guid isPermaLink="false">breach-case-118</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>運用・設定不備</category>
+      <description>規模: 影響顧客数・件数調査中（顧客Azure運用レポート取得形跡、一部Azure環境で認証情報不正利用ログイン、GaiXer開発環境から従業員メール一覧・テスト問い合わせデータ取得）
+入口・手口: 運用レポート参照設定の不備で外部から閲覧可能（12/17〜21取得形跡）＋Azure認証情報の不正利用（取得経緯未公表）。GaiXer本番は自己登録アカウントでログイン
+カテゴリ: 運用・設定不備（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>じゃんぱら</title>
+      <link>https://breach.seventh-code.com/#case-117</link>
+      <guid isPermaLink="false">breach-case-117</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 780,673件（会員情報690,642件・過去取引85,172件・従業員等。氏名・住所・メール・ハッシュ化パスワード、一部口座番号・本人確認書類番号）
+入口・手口: Webサイト制作委託先の開発環境を経由してサーバーへ不正アクセス（12/11）、最初の入口未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>ドスパラ（サードウェーブ）</title>
+      <link>https://breach.seventh-code.com/#case-116</link>
+      <guid isPermaLink="false">breach-case-116</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: 7,275,328名（2000-06-16〜2026-12-19。氏名・住所・電話・メール・生年月日・銀行口座情報・見積もり/購入情報。カード情報・ログインパスワード・本人確認書類含まず）
+入口・手口: 自社システムへ外部から不正アクセス（12/18〜19、痕跡発見12/21〜23）、入口未公表。12/16公表のYotpo件とは別事案
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>アイリスプラザ（第3報）</title>
+      <link>https://breach.seventh-code.com/#case-115</link>
+      <guid isPermaLink="false">breach-case-115</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>既知脆弱性の悪用</category>
+      <description>規模: 最大約875万人（会員5,844,429人・非会員2,903,544人・ユニディ4,579人。氏名・住所・電話・メール、会員はパスワード・生年月日等、カード情報含まず）
+入口・手口: レビュー投稿機能のプログラム脆弱性を悪用し不審ファイルアップロード（10/28設置・同日発見、CVE・脆弱性の具体名未公表）
+カテゴリ: 既知脆弱性の悪用（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>LivePocket（NHNテコラスMMDS経由）</title>
+      <link>https://breach.seventh-code.com/#case-114</link>
+      <guid isPermaLink="false">breach-case-114</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: メールアドレス10,399,360件（うち件名・本文・添付対象280,895件、問い合わせ内容787件。12/6〜7送信の延べ760,486通が閲覧可能状態、氏名・申込イベント名等含む）
+入口・手口: 委託先NHNテコラスMMDSサーバーへ不正アクセス（管理用アプリ脆弱性悪用と公表。NHN側公表では顧客システムから窃取した管理画面ログイン情報→管理画面脆弱性→横展開）、LivePocket自体への侵入未確認
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+    <item>
+      <title>大丸松坂屋百貨店 大丸松坂屋ID／コネスリーニュ</title>
+      <link>https://breach.seventh-code.com/#case-113</link>
+      <guid isPermaLink="false">breach-case-113</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>不明</category>
+      <description>規模: ID 199アカウント（氏名・住所・注文履歴・カード番号一部等）＋コネスリーニュ最大571,999件（メール・お客様ID・ポイントカード番号のいずれか）閲覧可能性（12/24第2報で448,675件から拡大）
+入口・手口: 12/16夜〜17に大丸松坂屋IDと連携サービスへ不正アクセス、入口未公表
+カテゴリ: 不明（具体性: 不明）</description>
+    </item>
+    <item>
+      <title>東北電気保安協会／東北電力ネットワーク</title>
+      <link>https://breach.seventh-code.com/#case-112</link>
+      <guid isPermaLink="false">breach-case-112</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <category>委託先経由</category>
+      <description>規模: 最大約605万件（漏電調査顧客最大600万件の氏名・住所・お客さま番号＋事業者約5万件、一部口座番号含む）、実漏えい未確認
+入口・手口: 一部サーバーへ不正アクセスとみられる通信（12/20検知、フォルダアクセス痕跡）、入口未公表
+カテゴリ: 委託先経由（具体性: 一部）</description>
+    </item>
+  </channel>
+</rss>

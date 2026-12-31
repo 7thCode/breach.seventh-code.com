@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>セキュリティ侵害事例チェッカー — breach.seventh-code.com</title>
 <meta name="description" content="セキュリティ侵害事例を入口の手法で並べ、CVE・CVSS・KEV掲載状態まで引ける記録。手口不明とCVEなしの空白もそのまま見せる。">
+<link rel="alternate" type="application/rss+xml" title="セキュリティ侵害事例チェッカー 新着事例" href="https://breach.seventh-code.com/feed.xml">
 <style>
 :root{
   --bg:#0b0e14; --panel:#12161f; --panel2:#171c28; --line:#232a3a;
@@ -158,6 +159,7 @@ footer a{color:var(--accent)}
     「認証制御の不備の事例は最近何件？」「このCVEはKEVに載っているか？」と聞くための入口だ。
     データの正本はこのサイトの <code>cases.json</code> / <code>kev.json</code> で、サーバーはそれを読むだけ。二重管理はしない。</p>
     <p>接続URL: <code>https://breach-cases-mcp.seventh-code.workers.dev/mcp</code></p>
+    <p>新着事例のRSSフィードもある: <a href="https://breach.seventh-code.com/feed.xml">feed.xml</a>（最新50件、規模・入口・カテゴリつき）。購読しておくと、事例が増えたときに届く。</p>
     <p>ツールは9つ。依存を入れる前にエージェントが聞くための <code>check_dependency</code> もある。判定は avoid / caution / no_known_issue の3値で、ユーザーへ伝えられる理由文つき。バージョン照合をするので、影響範囲外の版では判定が下がる。</p>
     <ul>
       <li><code>check_dependency</code> — 依存を追加・更新する前に、パッケージ名・エコシステム・バージョンで侵害事例とOSV既知脆弱性を照合し、判定と理由文を返す</li>
