@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-31T06:58:42.276Z",
-  "catalogVersion": "2026.12.30",
-  "catalogCount": 1882,
+  "checkedAt": "2027-01-01T07:24:11.343Z",
+  "catalogVersion": "2026.12.31",
+  "catalogCount": 1883,
   "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
   "results": {
     "CVE-2026-142748": {
